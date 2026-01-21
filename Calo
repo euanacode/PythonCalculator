@@ -1,0 +1,14 @@
+# --- PERSISTENCE ---
+    def save_state(self, data):
+        with open(self.state_file, "w") as f:
+            f.write(data)
+
+    def load_state(self):
+        if os.path.exists(self.state_file):
+            with open(self.state_file, "r") as f:
+                self.display_var.set(f.read().strip())
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = FinalCalculator(root)
+    root.mainloop()
